@@ -42,7 +42,7 @@ def main():
         options.temporary_directory = d
         p = compile_user_program(options)
         explanation_labels = []
-        if p.stdout:
+        if p is not None and p.stdout:
             if options.explanations:
                 explanations = explain_compiler_output(p.stdout, options)
                 explanation_labels = [e.label for e in explanations if e and e.label]
@@ -76,9 +76,10 @@ def compile_user_program(options):
             "#undef _GNU_SOURCE\n#define _GNU_SOURCE 1\n#include <stdint.h>\n"
             + sanitizer2_wrapper_source
         )
+        # create inside the per-compile temporary directory so it is
+        # always cleaned up, even when compilation fails
+        executable = os.path.join(options.temporary_directory, "dcc_sanitizer2")
         try:
-            # can't use tempfile.NamedTemporaryFile because may be multiple opens of file
-            executable = tempfile.mkstemp(prefix="dcc_sanitizer2")[1]
             p = execute_compiler(
                 options.c_compiler,
                 options.dcc_supplied_compiler_args
