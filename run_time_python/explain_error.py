@@ -267,6 +267,24 @@ ASAN_EXPLANATIONS = [
   Make sure your array indices are correct.""",
     ),
     (
+        "stack buffer underflow",
+        """access before the start of a local variable.
+  A common cause is a negative array index, e.g. a[i - 1] when i == 0.
+  Make sure your array indices are correct.""",
+    ),
+    (
+        "global buffer overflow",
+        """access past the end of a global variable.
+  Make sure the size of your array is correct.
+  Make sure your array indices are correct.""",
+    ),
+    (
+        "stack use after scope",
+        """You have used a pointer to a local variable after the block containing it ended.
+  A variable declared inside { } (e.g. inside a loop or if) no longer exists after the }.
+  Declare the variable outside the block if you need to use it afterwards.""",
+    ),
+    (
         "use after return",
         f"""You have used a pointer to a local variable that no longer exists.
   When a function returns its local variables are destroyed.
