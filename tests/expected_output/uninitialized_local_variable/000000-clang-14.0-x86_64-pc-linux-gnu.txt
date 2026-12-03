@@ -10,4 +10,4 @@ uninitialized_local_variable.c:5:12: note: remove the 'if' if its condition is a
 uninitialized_local_variable.c:2:10: note: initialize the variable 's' to silence this warning
     int s;
          ^
-          = 0[0m
+          = 0
