@@ -280,12 +280,12 @@ def get_options():
     # shared_libasan breaks easily ,e.g if there are libraries in  /etc/ld.so.preload
     # and we can't override with verify_asan_link_order=0 for clang version < 5
     # and with clang-6 on debian __asan_default_options not called with shared_libasan
-    if (
-        options.shared_libasan is None
-        and options.clang_version_float >= 7.0
-        and "clang" in options.c_compiler
-    ):
-        options.shared_libasan = True
+    # Do NOT enable shared_libasan by default: in the shared runtime
+    # (e.g. Ubuntu 24.04 clang-18) the weak hooks __asan_on_error,
+    # __ubsan_on_report and __ubsan_default_options are called directly
+    # (not via the PLT), so dcc's definitions are never used.
+    # Result: no dcc explanations and UB (e.g. integer overflow) not halting.
+    # Use --shared-libasan to opt in.
 
     if options.use_funopen and sys.platform == "linux":
         options.dcc_supplied_linker_args += ["-lbsd"]
