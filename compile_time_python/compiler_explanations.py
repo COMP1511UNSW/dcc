@@ -949,6 +949,7 @@ Be sure to assign a value to '**{highlighted_word}**' before trying to use its v
         reproduce="""\
 int main(void) {
     int x;
+    return x;
 }
 """,
     ),
@@ -960,7 +961,8 @@ You can not use a variable to initialize itself.
 """,
         reproduce="""\
 int main(void) {
-    int x;
+    int x = x + 1;
+    return x;
 }
 """,
     ),
