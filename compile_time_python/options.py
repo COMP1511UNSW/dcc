@@ -397,7 +397,8 @@ def parse_arg(arg, remaining_args, options):
         else:
             options.object_pathname = arg[2:]
         op = options.object_pathname
-        if (op.endswith(".c") or op.endswith(".h")) and os.path.exists(op):
+        source_suffixes = (".c", ".h", ".cpp", ".cc", ".cxx", ".c++", ".hpp", ".hh")
+        if op.lower().endswith(source_suffixes) and os.path.exists(op):
             options.die(f"will not overwrite {op} with machine code")
     elif arg in ["-", "/dev/stdin"]:
         options.die(f"compilation of stdin not supported")
