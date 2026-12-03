@@ -352,8 +352,7 @@ int main(int argc, char *argv[]) {
     Explanation(
         label="uninitialized-local-variable",
         # gcc >= 11 dropped " in this function" from this warning
-        regex=r"'(.*)' is used uninitialized(?: in this function)?(?: \[|
-|$)",
+        regex=r"'(.*)' is used uninitialized(?: in this function)?(?: \[|\n|$)",
         explanation="""you are using the value of the variable **{match.group(1)}** before assigning a value to **{match.group(1)}**.""",
         reproduce="""\
 int main(void) {
@@ -951,6 +950,7 @@ Be sure to assign a value to '**{highlighted_word}**' before trying to use its v
         reproduce="""\
 int main(void) {
     int x;
+    return x;
 }
 """,
     ),
@@ -962,7 +962,8 @@ You can not use a variable to initialize itself.
 """,
         reproduce="""\
 int main(void) {
-    int x;
+    int x = x + 1;
+    return x;
 }
 """,
     ),
