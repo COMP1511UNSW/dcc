@@ -233,7 +233,7 @@ def get_options():
             reason = "incremental compilation"
         elif options.object_files_being_linked:
             reason = "object files being linked"
-        elif options.object_files_being_linked:
+        elif options.libraries_being_linked:
             reason = "library other than C standard library used"
         elif options.threads_used:
             reason = "threads used"
