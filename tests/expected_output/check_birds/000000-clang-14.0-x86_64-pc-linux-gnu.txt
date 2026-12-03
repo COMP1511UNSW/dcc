@@ -112,7 +112,7 @@ The first expected line was:
 bird-truncated.c
 
 Execution failed because of missing output lines.
-Your program printed 3 lines of correct output but stopped before printing all the expected output.
+Your program printed 2 lines of correct output but stopped before printing all the expected output.
 The next expected line was:
 ((___))
 
