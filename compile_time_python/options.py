@@ -315,8 +315,9 @@ def parse_args(commandline_args):
         if arg.startswith("@"):
             with open(arg[1:], encoding="utf-8") as argfile:
                 commandline_args = [
-                    ext_arg for line in argfile for ext_arg in line[:-1].split(" ")
+                    ext_arg for line in argfile for ext_arg in line.split()
                 ] + commandline_args
+            continue
         parse_arg(arg, commandline_args, options)
 
     return options
