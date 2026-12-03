@@ -251,9 +251,16 @@ static void stop_sanitizer2(void) {
 #if __I_AM_SANITIZER1__
 	if (!sanitizer2_killed) {
 		debug_printf(2, "killing sanitizer2 pid=%d and unlinking executable\n", sanitizer2_pid);
-		kill(sanitizer2_pid, SIGPIPE);
+		// sanitizer2_pid is 0 before fork and -1 if fork failed:
+		// kill(0, ...) would signal our whole process group and
+		// kill(-1, ...) every process the user owns
+		if (sanitizer2_pid > 0) {
+			kill(sanitizer2_pid, SIGPIPE);
+		}
 		unlink_sanitizer2_executable();
-		kill(sanitizer2_pid, SIGKILL);
+		if (sanitizer2_pid > 0) {
+			kill(sanitizer2_pid, SIGKILL);
+		}
 		sanitizer2_killed = 1;
 	}
 #else
