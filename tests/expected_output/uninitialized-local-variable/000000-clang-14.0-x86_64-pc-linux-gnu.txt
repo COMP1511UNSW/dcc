@@ -4,4 +4,4 @@ uninitialized-local-variable.c:3:13: warning: ‘a’ is used uninitialized [-Wu
       |            ~^~~
 uninitialized-local-variable.c:2:9: note: ‘a’ declared here
     2 |     int a[1];
-      |         ^[0m
+      |         ^

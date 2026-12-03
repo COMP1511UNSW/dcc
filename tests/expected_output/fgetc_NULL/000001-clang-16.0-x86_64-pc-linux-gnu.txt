@@ -7,4 +7,4 @@ Argument 1 to 'fgetc' should never be NULL.
 In file included from fgetc_NULL.c:1:
 /usr/include/stdio.h:575:12: note: in a call to function ‘fgetc’ declared ‘nonnull’
   575 | extern int fgetc (FILE *__stream) __nonnull ((1));
-      |            ^~~~~[0m
+      |            ^~~~~

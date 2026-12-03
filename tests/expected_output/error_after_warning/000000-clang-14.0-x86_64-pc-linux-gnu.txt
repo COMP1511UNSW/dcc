@@ -8,7 +8,7 @@ error_after_warning.c:4:11: note: place parentheses around the assignment to sil
 error_after_warning.c:4:11: note: use '==' to turn this assignment into an equality comparison
     if (a = b) {
           ^
-          ==[0m
+          ==
 dcc explanation: you use '=' to assign to a variable, you use '==' to compare values.
 error_after_warning.c:7:9: error: use of undeclared identifier 'c'
     a = c;

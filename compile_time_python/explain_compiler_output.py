@@ -82,12 +82,14 @@ def explain_compiler_output(output, args):
         if args.debug:
             print("explanation_text:", explanation_text, file=sys.stderr)
 
-        message_lines = message.text
+        # copy - don't mutate message.text by appending the note to it
+        message_lines = list(message.text)
         if not explanation or explanation.show_note:
             message_lines += message.note
 
         text = "\n".join(message_lines)
-        if message.has_ansi_codes():
+        # only reset colors if the compiler actually emitted escape sequences
+        if "\x1b" in text:
             text += ANSI_DEFAULT
 
         print(text, file=sys.stderr)
