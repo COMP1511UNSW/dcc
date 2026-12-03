@@ -116,9 +116,11 @@ def explain_output_difference1(output_stream, color):
 
     if len(actual_line) == 0:
         print("of", danger("missing output lines."), file=output_stream)
+        # line_number is the 1-based number of the (empty) line being compared,
+        # so the number of complete lines printed is one less
         print(
             "Your program printed",
-            line_number,
+            line_number - 1,
             "lines of correct output but stopped before printing all the expected output.",
             file=output_stream,
         )
