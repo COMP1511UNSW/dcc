@@ -1,0 +1,9 @@
+is_uninitialized_when_used_here.c:3:12: warning: variable 'x' is uninitialized when used here [-Wuninitialized]
+    3 |     return x;
+      |            ^
+is_uninitialized_when_used_here.c:2:10: note: initialize the variable 'x' to silence this warning
+    2 |     int x;
+      |          ^
+      |           = 0[0m
+dcc explanation: you are using variable 'x' before it has been assigned a value.
+Be sure to assign a value to 'x' before trying to use its value.
