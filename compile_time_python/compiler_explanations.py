@@ -351,7 +351,8 @@ int main(int argc, char *argv[]) {
     ),
     Explanation(
         label="uninitialized-local-variable",
-        regex=r"'(.*)' is used uninitialized in this function",
+        # gcc >= 11 dropped " in this function" from this warning
+        regex=r"'(.*)' is used uninitialized(?: in this function)?(?: \[|\n|$)",
         explanation="""you are using the value of the variable **{match.group(1)}** before assigning a value to **{match.group(1)}**.""",
         reproduce="""\
 int main(void) {
