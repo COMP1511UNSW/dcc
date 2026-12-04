@@ -204,7 +204,7 @@ def get_options():
         # when multiple versions available
         try:
             if not options.clang_version or int(options.clang_version_major) < 11:
-                for major in range(11, 31, 2):
+                for major in range(11, 31):
                     if test_clang_version_exists(f"{clang}-{major}", options):
                         break
 
